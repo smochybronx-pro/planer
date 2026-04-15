@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inteligentny Planer Dnia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <header class="sidebar-header">
+                <div class="logo">
+                    <i data-lucide="calendar-days"></i>
+                    <h1>Planer<span>Dnia</span></h1>
+                </div>
+                <p class="subtitle">Zorganizuj swój czas mądrzej</p>
+            </header>
+
+            <section class="config-section">
+                <h3>Ograniczenia dnia</h3>
+                <div class="input-group">
+                    <label for="day-start">Początek dnia</label>
+                    <input type="time" id="day-start" value="08:00">
+                </div>
+                <div class="input-group">
+                    <label for="day-end">Koniec dnia</label>
+                    <input type="time" id="day-end" value="22:00">
+                </div>
+            </section>
+
+            <section class="task-entry">
+                <h3>Dodaj zadanie</h3>
+                <form id="task-form">
+                    <div class="input-group">
+                        <label for="task-name">Nazwa zadania</label>
+                        <input type="text" id="task-name" placeholder="Np. Trening, Nauka..." required>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="input-group">
+                            <label for="task-duration">Czas (min)</label>
+                            <input type="number" id="task-duration" value="30" min="5" step="5">
+                        </div>
+                        <div class="input-group">
+                            <label for="task-priority">Priorytet</label>
+                            <select id="task-priority">
+                                <option value="1">Wysoki</option>
+                                <option value="2" selected>Średni</option>
+                                <option value="3">Niski</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group checkbox-group">
+                        <input type="checkbox" id="task-fixed">
+                        <label for="task-fixed">Stała godzina</label>
+                    </div>
+
+                    <div id="fixed-time-container" class="input-group hidden">
+                        <div class="row">
+                            <div class="input-group">
+                                <label for="task-time">Rozpoczęcie</label>
+                                <input type="time" id="task-time">
+                            </div>
+                            <div class="input-group">
+                                <label for="task-end-time">Zakończenie</label>
+                                <input type="time" id="task-end-time">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <i data-lucide="plus"></i>
+                        Dodaj do listy
+                    </button>
+                </form>
+            </section>
+
+            <div class="task-list-wrapper">
+                <h3>Lista zadań</h3>
+                <ul id="task-list" class="task-list">
+                    <!-- Tasks will be injected here -->
+                </ul>
+            </div>
+
+            <button id="generate-btn" class="btn-generate">
+                <i data-lucide="sparkles"></i>
+                Generuj Plan
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-info">
+                    <h2 id="current-date">Dzisiejszy Plan</h2>
+                    <p id="stats">Wypełnienie dnia: 0%</p>
+                </div>
+                <div class="actions">
+                    <button id="clear-btn" class="btn-ghost">Wyczyść wszystko</button>
+                </div>
+            </header>
+
+            <div class="timeline-container">
+                <div class="timeline-grid" id="timeline-grid">
+                    <!-- Timeline markers and tasks will be injected here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Inicjalizacja ikon po załadowaniu skryptu lucide
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>
